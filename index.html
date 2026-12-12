@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05060d">
-<title>الأقزام في العلمين</title>
+<title>Dwarfs in Alamein</title>
 <style>
 :root{--f:Tahoma,"Segoe UI","Noto Sans Arabic","Geeza Pro",Arial,sans-serif;--pink:#ff3d8b;--violet:#6b4dff;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -13,7 +13,7 @@ html,body{margin:0;height:100%;background:#05060d;overflow:hidden;font-family:va
 #game,#ui{position:absolute;left:0;top:0;display:block}
 #game{image-rendering:crisp-edges;image-rendering:pixelated}
 #ui{pointer-events:none}
-#bar{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));display:flex;gap:6px;z-index:5;direction:rtl;flex-wrap:wrap;max-width:calc(100vw - 16px)}
+#bar{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));display:flex;gap:6px;z-index:5;direction:ltr;flex-wrap:wrap;max-width:calc(100vw - 16px)}
 .btn{background:rgba(14,11,34,.86);border:2px solid var(--pink);color:#fff;font:bold 14px var(--f);padding:7px 11px;border-radius:10px;cursor:pointer;box-shadow:0 0 10px rgba(255,61,139,.35);line-height:1.2}
 .btn:active{transform:translateY(1px)}
 .btn.hot{background:linear-gradient(180deg,#ff3d8b,#b0186a);border-color:#ffd1ea}
@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;background:#05060d;overflow:hidden;font-family:va
 .x{background:none;border:0;color:#fff;font-size:18px;cursor:pointer;padding:2px 6px}
 .up{display:block;text-align:center;margin-bottom:10px;border-color:#4fe3ff;box-shadow:0 0 10px rgba(79,227,255,.3)}
 #songList{display:flex;flex-direction:column;gap:6px}
-.song{display:flex;align-items:center;gap:8px;width:100%;text-align:right;background:#17132f;border:1px solid #2f2860;color:#fff;font:14px var(--f);padding:9px 10px;border-radius:9px;cursor:pointer}
+.song{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#17132f;border:1px solid #2f2860;color:#fff;font:14px var(--f);padding:9px 10px;border-radius:9px;cursor:pointer}
 .song .n{min-width:22px;height:22px;border-radius:6px;background:#2a2357;display:grid;place-items:center;font-size:12px;font-weight:bold}
 .song .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .song.on{background:#3a1460;border-color:var(--pink)}
@@ -48,50 +48,50 @@ html,body{margin:0;height:100%;background:#05060d;overflow:hidden;font-family:va
 <div id="stage"><canvas id="game"></canvas><canvas id="ui"></canvas></div>
 
 <div id="bar">
-  <button class="btn" id="bSongs">🎵 الأغاني</button>
-  <button class="btn" id="bEvents">🎆 أحداث</button>
-  <button class="btn hot" id="bDrop">💥 دروب</button>
-  <button class="btn" id="bPlay" title="تشغيل / إيقاف">⏯</button>
-  <button class="btn" id="bFull" title="شاشة كاملة">⛶</button>
+  <button class="btn" id="bSongs">🎵 Songs</button>
+  <button class="btn" id="bEvents">🎆 Events</button>
+  <button class="btn hot" id="bDrop">💥 Drop</button>
+  <button class="btn" id="bPlay" title="Play / Pause">⏯</button>
+  <button class="btn" id="bFull" title="Fullscreen">⛶</button>
 </div>
 
 <div class="panel" id="pSongs">
-  <div class="ph"><span>لوحة الأغاني</span><button class="x" data-close>✕</button></div>
-  <label class="btn up">📂 رفع أغاني من الجهاز (mp3)<input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" multiple style="display:none"></label>
+  <div class="ph"><span>Song deck</span><button class="x" data-close>✕</button></div>
+  <label class="btn up">📂 Upload songs (mp3)<input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" multiple style="display:none"></label>
   <div id="songList"></div>
-  <p class="tip">دوسة على الأغنية بتشغّلها، ودوسة تانية عليها بتوقّفها.<br>على الكيبورد: الأرقام 1-9 للأغاني، و Space للدروب.</p>
+  <p class="tip">Tap a song to play it, tap it again to pause.<br>Keyboard: 1-9 for songs, Space for the drop.</p>
 </div>
 
 <div class="panel" id="pEvents">
-  <div class="ph"><span>شغّل حدث بنفسك</span><button class="x" data-close>✕</button></div>
+  <div class="ph"><span>Trigger an event</span><button class="x" data-close>✕</button></div>
   <div class="grid">
-    <button class="btn" data-ev="selfie">📸 سيلفي</button>
-    <button class="btn" data-ev="thief">🏃 حرامي موبايلات</button>
-    <button class="btn" data-ev="circle">💃 دايرة رقص</button>
-    <button class="btn" data-ev="fire">🎆 شماريخ وصواريخ</button>
-    <button class="btn" data-ev="boat">🚤 مركب إعلانات</button>
-    <button class="btn" data-ev="plane">✈️ طيارة ببانر</button>
-    <button class="btn" data-ev="singer">🎤 مغني ضيف</button>
-    <button class="btn" data-ev="drop">💥 الدروب</button>
+    <button class="btn" data-ev="selfie">📸 Selfie</button>
+    <button class="btn" data-ev="thief">🏃 Phone thief</button>
+    <button class="btn" data-ev="circle">💃 Dance circle</button>
+    <button class="btn" data-ev="fire">🎆 Flares & fireworks</button>
+    <button class="btn" data-ev="boat">🚤 Ad boat</button>
+    <button class="btn" data-ev="plane">✈️ Banner plane</button>
+    <button class="btn" data-ev="singer">🎤 Guest singer</button>
+    <button class="btn" data-ev="drop">💥 The drop</button>
   </div>
-  <label class="tog"><input type="checkbox" id="autoEv" checked> أحداث عشوائية كل شوية</label>
+  <label class="tog"><input type="checkbox" id="autoEv" checked> Random events every so often</label>
 </div>
 
 <div id="start">
   <div class="card">
-    <h1>الأقزام في العلمين</h1>
-    <p>حفلة صيفية على شط العلمين الجديدة بالليل.<br>الجمهور كله أقزام.. والديك معاك الليلة.</p>
-    <p>ارفع أغانيك من الجهاز، واختار تشغّل إيه، والجمهور هيقولك رأيه بصراحة.</p>
-    <p class="keys">Space = الدروب • 1-9 = الأغاني • المس أي قزم وهيكلمك<br>مفيش أغاني دلوقتي؟ في بيت تجريبي جوّه اللعبة.</p>
-    <button class="btn hot go" id="go">يلا نولّعها 🎧</button>
+    <h1>Dwarfs in Alamein</h1>
+    <p>A summer night party on the beach in New Alamein.<br>The whole crowd is dwarfs.. and you're on the decks tonight.</p>
+    <p>Upload your own tracks, pick what to play, and the crowd will tell you exactly what they think.</p>
+    <p class="keys">Space = the drop • 1-9 = songs • Tap any dwarf to chat<br>No songs on you? There's a built-in demo beat.</p>
+    <button class="btn hot go" id="go">Let's light it up 🎧</button>
   </div>
 </div>
-<div id="rot">لف الموبايل بالعرض عشان تشوف الحفلة أحسن ↻</div>
+<div id="rot">Rotate your phone for the full party ↻</div>
 
 <script>
 (()=>{
 'use strict';
-/* ================= أساسيات ================= */
+/* ================= Basics ================= */
 const W=640,H=360;
 const FONT='Tahoma,"Segoe UI","Noto Sans Arabic","Geeza Pro",Arial,sans-serif';
 const stageEl=document.getElementById('stage');
@@ -127,49 +127,49 @@ let started=false;
 const timers=[];
 function later(s,fn){timers.push({at:now+s,fn});}
 
-/* ================= الكلام ================= */
+/* ================= Dialogue ================= */
 const L={
- cheer:['أيوة بقى!','دي بتاعتي دي!!','علّي يا دي جي!','الله عليك!','يا سلاااام','أخيراً!!','هي دي!','ولّعت!'],
- sad:['ليه كده؟ كانت لسه حلوة','يا عم سيبها تخلص!','رجّعها رجّعها!','أنا كنت لسه داخل في المود','لأ مش دي..','كنت لسه هصوّرها ستوري'],
- neutral:['هي دي اسمها إيه؟','مين اللي بيغني دي؟','مش عارفها بس هرقص','حد يشغّل شازام بسرعة'],
- start:['أخيراً بدأنا!','يلا بينا!!','هو ده الكلام','الحفلة بدأت يا جماعة!'],
- pause:['إيه ده.. الصوت راح؟','الكهربا قطعت ولا إيه؟','رجّع رجّع!','يا دي جي إنت فين؟'],
- resume:['رجعت!!','أيوة كده','تمام كده'],
- idle:['الجو هنا يجنن','حد شاف صحابي؟','المية ساقعة ولا إيه؟','جاي من القاهرة عشان الليلة دي','الصوت حلو أوي','حد معاه شاحن؟','بكرة صحيان بدري.. مش مهم','صوّرني وأنا برقص','هو إحنا الساعة كام؟','رجلي وجعتني بس مكمّل','مين عايز درة مشوية؟','الهوا ده يرد الروح','الدي جي فاهم الدنيا','البحر بالليل حاجة تانية'],
- noMusic:['مفيش مزيكا ولا إيه؟','يلا يا دي جي شغّل حاجة','إحنا جايين نرقص ولا نتفرج ع البحر؟','الصوت فين يا جماعة؟','هغنّي أنا لو محدش شغّل حاجة','ارفع أغنية بقى!'],
- selfie1:['ثانية واحدة.. سيلفي!','استنوا أصوّر المسرح','ابتسموا يا جماعة','لازم تطلع في الستوري'],
- selfie2:['طلعت وحشة.. تاني','حلوة دي!','الفلاش عماني','هنزّلها حالاً'],
- thiefV0:['خلّيني أصوّر المسرح','فيديو للذكرى'],
- stolen:['موبايلي!!','الحقوني! الموبايل اتسرق!','حرامي!! حرامي!!'],
- cry:['ده كان لسه جديد..','كل صوري كانت عليه','أنا عايز أروّح'],
- catch:['امسك حرامي!','راح فين؟ راح فين؟','خلّوا بالكم من موبايلاتكم','شفته! لابس إسود!'],
- thief:['شكراً ع الهدية!','سلام يا كابتن','ده بتاعي دلوقتي'],
- circle:['وسّعوا وسّعوا!','دايرة! دايرة!','ورّينا يا كبير!','هو ده الرقص!'],
- star:['خدوا دي بقى!','اتولدت للحظة دي','حد يصوّر!!'],
- fire:['الشماريخ ولّعت!!','إيه الجمال ده!','صوّروا صوّروا!','يا ساتر ع الحلاوة','السما نوّرت!'],
- boat:['بصوا المركب!','إعلانات حتى في البحر؟','هو ممكن أركب؟','ده جاي من مارينا'],
- ads:['قزم هايتس — شاليه على قدّك','عصير قصب الأقزام — صغير بس جامد','سلّم القزم — عشان توصل للرف اللي فوق','تاكسي البحر — العلمين ↔ مارينا في 5 دقايق','كريم شمس «مش هتتحرق» — جرّب وشوف'],
- singerIn:['مين ده؟ مين ده؟!','ده ميزو!! ده ميزو!','يا نهار أبيض.. ميزو هنا!'],
- singer:['مساء الفل يا علمين!!','إيديكوا فوق!','عايز أسمع صوتكم!','الليلة دي بتاعتكم!','مين بيحب الصيف؟!','معايا كلكم!'],
- singerReply:['يااااااه!','إحنااااا!','بنحبك يا ميزو!','كمّل كمّل!'],
- singerOut:['سلام يا أحلى جمهور!','تصبحوا على خير.. لأ استنوا لسه بدري'],
- singerChange:['إيه ده؟ أنا كنت بغني دي!','ماشي.. همشي معاها'],
- dropReady:['استعدوا.. الدروب جاي!','هشش.. خلّوا بالكم','جاي جاي جاي!'],
- perfect:['يا نهار أبيض!!','ده دروب ولا زلزال؟!','تاني تاني!','الأرض بتتهز!'],
- good:['حلو!','مش بطال!','يلا كمان واحد'],
- miss:['أوووه..','معلش يا دي جي','اتأخرنا ثانية..','ولا يهمك، الجاية'],
- tap:['إيه؟','أهلاً!','بتشاور عليّا أنا؟','صوّرني!','هو أنا مشهور؟','عاش يا دي جي!','عايز أطلع المسرح'],
+ cheer:['YESSS!','THIS IS MY SONG!!','Turn it up, DJ!','Now we\'re talking!','Ohhh yeah','FINALLY!!','That\'s the one!','Let\'s gooo!'],
+ sad:['Why?! It was just getting good','Let it finish, man!','Bring it back!','I was just getting into it','Nah, not this one..','I was literally filming that'],
+ neutral:['What\'s this song called?','Who\'s singing this?','Don\'t know it, still dancing','Someone Shazam this, quick'],
+ start:['Finally, we\'re on!','Let\'s gooo!!','Now THAT\'S a party','It\'s starting, people!'],
+ pause:['Wait.. where\'s the sound?','Did the power go out?','Bring it back!','DJ, where\'d you go?'],
+ resume:['It\'s back!!','That\'s more like it','Okay okay'],
+ idle:['This weather is unreal','Anyone seen my friends?','Is the water cold?','Drove from Cairo just for tonight','The sound is so good','Anyone got a charger?','Early start tomorrow.. who cares','Film me dancing','What time is it even?','My feet hurt but I\'m staying','Who wants grilled corn?','This sea breeze though','This DJ gets it','The sea at night hits different'],
+ noMusic:['No music or what?','Come on DJ, play something','Did we come to dance or stare at the sea?','Where\'s the sound, people?','I\'ll sing if nobody plays anything','Upload a song already!'],
+ selfie1:['One sec.. selfie!','Hold on, filming the stage','Everybody smile','This is going on my story'],
+ selfie2:['Ugh, bad angle.. again','Oh that\'s a good one!','The flash blinded me','Posting it right now'],
+ thiefV0:['Let me film the stage','Video for the memories'],
+ stolen:['MY PHONE!!','Help! Someone stole my phone!','THIEF!! THIEF!!'],
+ cry:['It was brand new..','All my photos were on it','I wanna go home'],
+ catch:['Stop that thief!','Where\'d he go?!','Watch your phones, people','I saw him! Black hoodie!'],
+ thief:['Thanks for the gift!','Bye bye, captain','Mine now'],
+ circle:['Make room, make room!','CIRCLE! CIRCLE!','Show us what you got!','Now THAT\'S dancing!'],
+ star:['Watch THIS!','I was born for this moment','Someone film this!!'],
+ fire:['The flares are lit!!','So beautiful!','Film it, film it!','Oh wow, look at that!','The sky\'s on fire!'],
+ boat:['Look at that boat!','Ads in the sea too?','Can I hop on?','That came from Marina'],
+ ads:['Dwarf Heights — chalets just your size','Dwarf Sugarcane Juice — small but mighty','The Dwarf Ladder — reach the top shelf at last','Sea Taxi — Alamein ↔ Marina in 5 minutes','"No-Burn" Sunscreen — try it and see'],
+ singerIn:['Who\'s that? WHO\'S THAT?!','It\'s Mizo!! IT\'S MIZO!','No way.. Mizo is here!'],
+ singer:['Good evening, Alamein!!','Hands up!','Let me hear you!','Tonight is yours!','Who loves summer?!','Everybody with me!'],
+ singerReply:['YEAAAAH!','MEEEE!','We love you Mizo!','Keep going!'],
+ singerOut:['Bye, best crowd ever!','Good night.. nah wait, it\'s still early'],
+ singerChange:['Hey! I was singing that one!','Fine.. I\'ll roll with it'],
+ dropReady:['Get ready.. the drop is coming!','Shhh.. here it comes','It\'s coming, it\'s coming!'],
+ perfect:['OH MY GOD!!','Was that a drop or an earthquake?!','AGAIN! AGAIN!','The ground is shaking!'],
+ good:['Nice!','Not bad!','One more!'],
+ miss:['Awww..','It\'s okay, DJ','Missed it by a second..','Don\'t worry, next one'],
+ tap:['Huh?','Hey!','You pointing at me?','Take my picture!','Am I famous now?','Go DJ!','I wanna get on stage'],
 };
 const BANNERS=[
- {t:'منة.. تتجوزيني؟ 💍',r:['مين منة؟!','يا ترى قالت آه؟','يا بختها']},
- {t:'كل سنة وإنت طيب يا كريم 🎂',r:['مين كريم؟','كل سنة وإنت طيب يا كريم!!','هو كريم هنا؟']},
- {t:'متنساش تشرب مية 💧',r:['حاضر يا طيارة','دي أحن طيارة شفتها']},
- {t:'شماسي العلمين — خصم ٥٠٪ ☂️',r:['إعلانات في السما كمان؟','حد يحجزلي شمسية']},
+ {t:'Menna.. will you marry me? 💍',r:['Who\'s Menna?!','Did she say yes?','Lucky girl']},
+ {t:'Happy birthday Karim! 🎂',r:['Who\'s Karim?','HAPPY BIRTHDAY KARIM!!','Is Karim even here?']},
+ {t:'Don\'t forget to drink water 💧',r:['Yes, Mr. Plane','Most caring plane ever']},
+ {t:'Alamein Umbrellas — 50% off ☂️',r:['Ads in the sky now?','Someone book me an umbrella']},
 ];
-const EV_NAMES={selfie:'📸 سيلفي!',thief:'🏃 حرامي موبايلات!',circle:'💃 دايرة رقص في النص',fire:'🎆 شماريخ وصواريخ',boat:'🚤 مركب إعلانات',plane:'✈️ طيارة ببانر',singer:'🎤 مغني ضيف: ميزو',drop:'💥 الدروب جاي!'};
+const EV_NAMES={selfie:'📸 Selfie!',thief:'🏃 Phone thief!',circle:'💃 Dance circle',fire:'🎆 Flares & fireworks',boat:'🚤 Ad boat',plane:'✈️ Banner plane',singer:'🎤 Guest singer: Mizo',drop:'💥 Drop incoming!'};
 
-/* ================= الصوت ================= */
-const audio={ctx:null,an:null,data:null,el:null,sg:null,on:false,level:0,songs:[{name:'🥁 بيت تجريبي من اللعبة',synth:true}],cur:-1};
+/* ================= Audio ================= */
+const audio={ctx:null,an:null,data:null,el:null,sg:null,on:false,level:0,songs:[{name:'🥁 Built-in demo beat',synth:true}],cur:-1};
 const beat={pulse:0,count:0,last:0,hist:[],intervals:[],interval:.5,hue:0};
 let noiseBuf=null;
 function ensureAudio(){
@@ -267,7 +267,7 @@ function analyse(dt){
 }
 function fireBeat(p){ beat.pulse=p; beat.count++; beat.hue=(beat.hue+23)%360; }
 
-/* ================= الخلفية (رسم مسبق) ================= */
+/* ================= Background (pre-rendered) ================= */
 const towers=[
  {x:384,w:16,top:30,sl:6,dir:1},{x:404,w:20,top:12,sl:10,dir:-1},{x:428,w:17,top:24,sl:7,dir:1},
  {x:449,w:22,top:6,sl:12,dir:-1},{x:475,w:15,top:42,sl:5,dir:1},{x:494,w:12,top:68,sl:3,dir:-1},
@@ -345,7 +345,7 @@ const boothC=mk(W,H),bo=boothC.getContext('2d');
   R('#232336',230,169,20,4);
 }
 
-/* ================= الشخصيات ================= */
+/* ================= Characters ================= */
 const SKINS=['#f7d7bd','#eab892','#d29a6c','#b27a4e','#8a5a36','#5e3a22'];
 const HAIRS=['#1f140e','#4a2a16','#7a4a22','#c08a3e','#e8d07a','#cfcfd6','#a8322c','#2a2a3a','#e07ab8','#3fb0c9','#f2f2f2'];
 const SHIRTS=['#e94f4f','#f0a83c','#f5e14a','#4fc36b','#3fa7e0','#8a5ce0','#ef6fb0','#f4f4f4','#1fc7b3','#ff7a3d','#2b2b3a','#ffd1e8'];
@@ -524,7 +524,7 @@ function headPos(e){
   return {x:e.x+(e._dx||0)*s,y:e.y-(top+(e._bob||0))*s-1};
 }
 
-/* ================= الفقاعات والتوست ================= */
+/* ================= Bubbles & toast ================= */
 let bubbles=[];
 function say(ent,text,dur,style){
   if(!ent||!text) return;
@@ -538,7 +538,7 @@ function say(ent,text,dur,style){
 let toastSt=null;
 function toast(t){ toastSt={t,t0:now}; }
 
-/* ================= الأحداث ================= */
+/* ================= Events ================= */
 const active={};
 let thiefSt=null,circleSt=null,boatSt=null,planeSt=null,singerSt=null;
 const skyParts=[],fgParts=[],smoke=[],rockets=[],notes=[],flashes=[];
@@ -562,7 +562,7 @@ const EVENTS={
     later(1.6,()=>camFlash(d));
     later(2.4,()=>say(d,pick(L.selfie2),2.4));
     later(3.7,()=>camFlash(d));
-    later(4.2,()=>{ const n=nearby(d,30).filter(free).slice(0,3); n.forEach(x=>setMood(x,'cheer',1.4)); if(n[0]) say(n[0],'صوّرني معاك!',2); });
+    later(4.2,()=>{ const n=nearby(d,30).filter(free).slice(0,3); n.forEach(x=>setMood(x,'cheer',1.4)); if(n[0]) say(n[0],'Get me in it!',2); });
     later(6,()=>{ d.busy=false; active.selfie=false; });
   },
   thief(){
@@ -631,13 +631,13 @@ const EVENTS={
 };
 function runEvent(type){
   if(!started) return;
-  if(active[type]){ toast('الحدث ده شغّال دلوقتي'); return; }
+  if(active[type]){ toast('That event is already running'); return; }
   const ok=EVENTS[type]();
-  if(ok===false){ toast('مش عارفين نعمله دلوقتي.. جرّب كمان شوية'); return; }
+  if(ok===false){ toast('Can\'t do that right now.. try again in a bit'); return; }
   toast(EV_NAMES[type]);
 }
 
-/* الدروب */
+/* Drop */
 function startDrop(){
   if(drop.active) return false;
   active.drop=true; drop.active=true; drop.t0=now;
@@ -676,7 +676,7 @@ function resolveDrop(r){
   }
 }
 
-/* ردود فعل الأغاني */
+/* Song reactions */
 function reactChange(natural){
   const pool=crowd.filter(free);
   for(const d of pool){
@@ -701,7 +701,7 @@ function reactPause(){
 }
 function reactResume(){ crowdSay(L.resume,2,.1,null,'shout'); }
 
-/* ================= التحديث ================= */
+/* ================= Update ================= */
 let nextEv=0,nextChat=0,autoEv=true;
 function moveEnt(d,dt){
   if(d.tx==null) return;
@@ -745,7 +745,7 @@ function update(dt){
       if(now>S.next){
         const line=pick(L.singer); say(d,line,2.6,'sing'); S.next=now+rnd(3,4);
         for(let i=0;i<4;i++) notes.push({x:d.x+rnd(-10,10),y:d.y-46,vx:rnd(-8,8),vy:-rnd(14,22),life:2,max:2,c:pick(['#ffd24f','#ff6fb0','#4fe3ff'])});
-        later(.9,()=>{ if(line.indexOf('إيد')>=0||line.indexOf('صوت')>=0) crowd.filter(free).forEach(x=>setMood(x,'cheer',rnd(1.6,2.4))); crowdSay(L.singerReply,2,0,null,'shout'); });
+        later(.9,()=>{ if(line.indexOf('Hands')>=0||line.indexOf('hear')>=0) crowd.filter(free).forEach(x=>setMood(x,'cheer',rnd(1.6,2.4))); crowdSay(L.singerReply,2,0,null,'shout'); });
       }
       if(now>S.until){ S.state='leave'; say(d,pick(L.singerOut),2.6,'sing'); d.tx=455; d.ty=203; d.speed=34; }
     } else if(S.state==='leave'&&!d.walk&&d.x>=454){ singerSt=null; active.singer=false; screens.until=0; }
@@ -789,7 +789,7 @@ function update(dt){
   }
 }
 
-/* ================= الرسم ================= */
+/* ================= Render ================= */
 const seaCol=[];
 for(let y=0;y<H;y++){ const f=clamp((y-141)/219,0,1); seaCol[y]=`rgb(${(13+f*14)|0},${(26+f*40)|0},${(54+f*42)|0})`; }
 const shim=[];
@@ -1043,7 +1043,7 @@ function render(){
   drawUI();
 }
 
-/* ================= طبقة النصوص ================= */
+/* ================= Text layer ================= */
 function rrect(x,y,w,h,r){ u.beginPath(); u.moveTo(x+r,y); u.lineTo(x+w-r,y); u.quadraticCurveTo(x+w,y,x+w,y+r); u.lineTo(x+w,y+h-r); u.quadraticCurveTo(x+w,y+h,x+w-r,y+h); u.lineTo(x+r,y+h); u.quadraticCurveTo(x,y+h,x,y+h-r); u.lineTo(x,y+r); u.quadraticCurveTo(x,y,x+r,y); u.closePath(); }
 function wrap(text,maxW){
   const words=text.split(' '),lines=[]; let cur='';
@@ -1055,28 +1055,28 @@ function marquee(text,r,fs,color,speed){
   u.font=`bold ${fs}px ${FONT}`; u.fillStyle=color; u.textBaseline='middle';
   const tw=u.measureText(text).width, cy=r.y+r.h/2;
   if(tw<r.w-6){ u.textAlign='center'; u.fillText(text,r.x+r.w/2,cy); }
-  else{ u.textAlign='left'; const span=tw+r.w; const pos=(now*(speed||22))%span; u.fillText(text,r.x-tw+pos,cy); }
+  else{ u.textAlign='left'; const span=tw+r.w; const pos=(now*(speed||22))%span; u.fillText(text,r.x+r.w-pos,cy); }
   u.restore();
 }
 function drawUI(){
   u.setTransform(1,0,0,1,0,0); u.clearRect(0,0,uv.width,uv.height);
   u.setTransform(K,0,0,K,Math.round(shakeX)*K,Math.round(shakeY)*K);
-  try{ u.direction='rtl'; }catch(e){}
+  try{ u.direction='ltr'; }catch(e){}
   const fsB=clamp(12/cssScale,7,18), fsH=clamp(11/cssScale,6.5,16), fsS=clamp(9/cssScale,5.5,13);
-  // لوجو المسرح
+  // stage logo
   u.textAlign='center'; u.textBaseline='middle';
   u.font=`bold 10px ${FONT}`;
   u.shadowColor='#ff3d8b'; u.shadowBlur=(3+7*(audio.on?beat.pulse:.3))*K/2;
-  u.fillStyle='#ffd1ea'; u.fillText('ليالي العلمين',240,69);
+  u.fillStyle='#ffd1ea'; u.fillText('ALAMEIN NIGHTS',240,69);
   u.shadowBlur=0;
-  // نصوص الشاشات
+  // screen texts
   const cur=audio.songs[audio.cur];
   for(const st of screenTexts){
     const r=st.r;
     if(st.mode==='title'){
       u.font=`bold ${Math.min(fsS,9)}px ${FONT}`; u.fillStyle='#ff9fd0'; u.textAlign='center';
-      u.fillText(cur?(audio.on?'♪ شغّال دلوقتي':'⏸ واقفة'):'مستنيين الدي جي..',r.x+r.w/2,r.y+14);
-      marquee(cur?cur.name:'ليالي العلمين',{x:r.x,y:r.y+24,w:r.w,h:24},Math.min(fsS*1.2,12),'#ffffff',20);
+      u.fillText(cur?(audio.on?'♪ NOW PLAYING':'⏸ PAUSED'):'Waiting for the DJ..',r.x+r.w/2,r.y+14);
+      marquee(cur?cur.name:'ALAMEIN NIGHTS',{x:r.x,y:r.y+24,w:r.w,h:24},Math.min(fsS*1.2,12),'#ffffff',20);
     } else if(st.mode==='drop'){
       u.font=`bold 18px ${FONT}`; u.fillStyle='#fff'; u.textAlign='center'; u.fillText('DROP',r.x+r.w/2,r.y+r.h/2);
     } else if(st.mode==='perfect'){
@@ -1094,18 +1094,18 @@ function drawUI(){
   // HUD
   u.textAlign='right'; u.textBaseline='top'; u.font=`bold ${fsH}px ${FONT}`;
   const hudX=W-6; let hy=5;
-  const hud=cur?((audio.on?'🎧 ':'⏸ ')+cur.name):'🎧 مفيش أغنية شغّالة';
+  const hud=cur?((audio.on?'🎧 ':'⏸ ')+cur.name):'🎧 Nothing playing';
   u.fillStyle='rgba(8,6,20,.6)'; const tw=Math.min(u.measureText(hud).width,W*.45);
   rrect(hudX-tw-8,hy-2,tw+12,fsH+6,3); u.fill();
   u.save(); u.beginPath(); u.rect(hudX-tw-4,hy-2,tw+6,fsH+6); u.clip();
   u.fillStyle='#fff'; u.fillText(hud,hudX,hy+1); u.restore();
   if(drop.perf||drop.streak||drop.best){
-    hy+=fsH+8; const sc=`بيرفكت: ${drop.perf}  •  ستريك: ${drop.streak}  •  أحسن: ${drop.best}`;
+    hy+=fsH+8; const sc=`Perfect: ${drop.perf}  •  Streak: ${drop.streak}  •  Best: ${drop.best}`;
     u.font=`bold ${fsH*.9}px ${FONT}`; const w2=u.measureText(sc).width;
     u.fillStyle='rgba(8,6,20,.6)'; rrect(hudX-w2-8,hy-2,w2+12,fsH+4,3); u.fill();
     u.fillStyle='#ffd24f'; u.fillText(sc,hudX,hy);
   }
-  // توست
+  // toast
   if(toastSt){
     const age=now-toastSt.t0;
     if(age>2.4) toastSt=null;
@@ -1163,14 +1163,14 @@ function drawDropUI(fsH){
     u.shadowBlur=0;
     u.font=`bold 9px ${FONT}`; u.fillStyle='#fff'; u.textAlign='center'; u.textBaseline='middle'; u.fillText('DROP',cx,cy+.5);
     u.font=`bold ${fsH}px ${FONT}`;
-    const hint='Space أو لمسة لما الدايرة توصل';
+    const hint='Press Space or tap when the ring lands';
     const w=u.measureText(hint).width+12;
     u.fillStyle='rgba(8,6,20,.75)'; rrect(cx-w/2,cy+rt+8,w,fsH+6,4); u.fill();
     u.fillStyle='#ffd1ea'; u.fillText(hint,cx,cy+rt+11+fsH/2);
   }
   if(drop.res&&now-drop.resT<1.4){
     const age=now-drop.resT, sc=age<.15?.6+age/.15*.6:1.2-Math.min(.2,(age-.15)*.4), a=1-Math.max(0,(age-1)/.4);
-    const map={PERFECT:['PERFECT!','#ffd24f','تحفة!'],GOOD:['GOOD','#6ff0ff','حلو'],MISS:['MISS','#ff5a6a','فاتتك']};
+    const map={PERFECT:['PERFECT!','#ffd24f','Insane!'],GOOD:['GOOD','#6ff0ff','Nice'],MISS:['MISS','#ff5a6a','Too early / too late']};
     const [t,c,sub]=map[drop.res];
     u.save(); u.globalAlpha=a; u.translate(cx,cy); u.scale(sc,sc);
     u.font=`900 30px ${FONT}`; u.textAlign='center'; u.textBaseline='middle';
@@ -1181,7 +1181,7 @@ function drawDropUI(fsH){
   }
 }
 
-/* ================= التحكم ================= */
+/* ================= Controls ================= */
 const $=id=>document.getElementById(id);
 const songList=$('songList');
 function renderSongs(){
@@ -1206,7 +1206,7 @@ $('file').addEventListener('change',e=>{
   }
   e.target.value='';
   renderSongs();
-  if(first>=0){ toast(`اترفع ${files.length>1?files.length+' أغاني':'أغنية'} 🎶`); if(!audio.on) playSong(first); }
+  if(first>=0){ toast(`${files.length>1?files.length+' songs':'Song'} uploaded 🎶`); if(!audio.on) playSong(first); }
 });
 const panels={songs:$('pSongs'),events:$('pEvents')};
 function togglePanel(k){ for(const p in panels) panels[p].classList.toggle('open',p===k&&!panels[p].classList.contains('open')); }
@@ -1225,9 +1225,9 @@ $('go').onclick=()=>{
   ensureAudio(); started=true; $('start').style.display='none';
   nextEv=now+12; nextChat=now+4;
   renderSongs(); togglePanel('songs');
-  toast('ارفع أغانيك من 🎵 الأغاني');
+  toast('Upload your tracks from 🎵 Songs');
   crowd.filter(free).forEach(d=>{ if(Math.random()<.5) setMood(d,'cheer',rnd(1,2.2)); });
-  crowdSay(['أهلاً يا دي جي!','نوّرت المسرح!','يلا بقى!'],2,.3,null,'shout');
+  crowdSay(['Hey DJ!','The DJ is here!','Let\'s go already!'],2,.3,null,'shout');
 };
 stageEl.addEventListener('pointerdown',e=>{
   if(!started) return;
@@ -1236,12 +1236,12 @@ stageEl.addEventListener('pointerdown',e=>{
   closePanels();
   const r=stageEl.getBoundingClientRect();
   const gx=(e.clientX-r.left)/r.width*W, gy=(e.clientY-r.top)/r.height*H;
-  if(singerSt){ const d=singerSt.d; if(Math.abs(gx-d.x)<12&&gy>d.y-46&&gy<d.y){ say(d,'شكراً يا حبيبي!',2,'sing'); return; } }
+  if(singerSt){ const d=singerSt.d; if(Math.abs(gx-d.x)<12&&gy>d.y-46&&gy<d.y){ say(d,'Thank you, love!',2,'sing'); return; } }
   const list=crowd.concat(extras).sort((a,b)=>b.y-a.y);
   for(const d of list){
     if(gx>d.x-6&&gx<d.x+6&&gy>d.y-26&&gy<d.y+1){
-      if(d.thief) say(d,'محدش شافني..',1.8,'dark');
-      else if(now<d.moodUntil&&d.mood==='cry') say(d,'سيبني في حالي..',1.8);
+      if(d.thief) say(d,'Nobody saw me..',1.8,'dark');
+      else if(now<d.moodUntil&&d.mood==='cry') say(d,'Just leave me alone..',1.8);
       else { if(free(d)) setMood(d,'cheer',1.2); say(d,pick(L.tap),2); }
       break;
     }
@@ -1256,7 +1256,7 @@ addEventListener('keydown',e=>{
 },{capture:true});
 renderSongs();
 
-/* ================= الحلقة ================= */
+/* ================= Loop ================= */
 let last=performance.now()/1000;
 function frame(ts){
   const t=ts/1000, dt=Math.min(.05,Math.max(0,t-last)); last=t; now=t;
